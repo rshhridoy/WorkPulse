@@ -17,7 +17,7 @@ const socialLinks = [
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/md-rageb-shakil-hridoy-072624354/",
     icon: Linkedin,
   },
   {
@@ -27,7 +27,7 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "mailto:hello@workpulse.io",
+    href: "rshhridoy@gmail.com",
     icon: Mail,
   },
 ];
