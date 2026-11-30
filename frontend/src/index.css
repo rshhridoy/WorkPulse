@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+}
+
+.dark {
+  color-scheme: dark;
+  --slate-50: 11 17 32;
+  --slate-100: 17 27 46;
+  --slate-200: 38 52 73;
+  --slate-300: 58 74 97;
+  --slate-400: 148 163 184;
+  --slate-500: 169 181 199;
+  --slate-600: 203 213 225;
+  --slate-700: 214 222 234;
+  --slate-800: 226 232 240;
+  --slate-900: 248 250 252;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: rgb(var(--slate-50));
+    color: rgb(var(--slate-900));
+  }
+}
+
+/* Dark surface & semantic badge overrides matching URL Shortener night palette */
+.dark [class~="bg-white"] {
+  background-color: #172235;
+}
+
+.dark [class~="bg-brand-50"],
+.dark [class~="bg-brand-50/90"],
+.dark [class~="bg-brand-50/50"],
+.dark [class~="bg-brand-50/30"] {
+  background-color: rgba(99, 102, 241, 0.16);
+}
+
+.dark [class~="bg-brand-100"] {
+  background-color: rgba(99, 102, 241, 0.24);
+}
+
+.dark [class~="ring-brand-100"],
+.dark [class~="border-brand-200"] {
+  --tw-ring-color: rgba(129, 140, 248, 0.28);
+  border-color: rgba(129, 140, 248, 0.35);
+}
+
+.dark [class~="text-brand-600"],
+.dark [class~="text-brand-700"],
+.dark [class~="text-brand-900"] {
+  color: #a5b4fc;
+}
+
+.dark [class~="bg-emerald-50"] {
+  background-color: #052e25;
+}
+
+.dark [class~="bg-emerald-100"] {
+  background-color: #064e3b;
+}
+
+.dark [class~="border-emerald-200"],
+.dark [class~="border-emerald-300"],
+.dark [class~="ring-emerald-200/80"] {
+  border-color: rgba(52, 211, 153, 0.35);
+  --tw-ring-color: rgba(52, 211, 153, 0.35);
+}
+
+.dark [class~="text-emerald-600"],
+.dark [class~="text-emerald-700"],
+.dark [class~="text-emerald-900"] {
+  color: #6ee7b7;
+}
+
+.dark [class~="bg-amber-50"] {
+  background-color: #362207;
+}
+
+.dark [class~="bg-amber-100"] {
+  background-color: #452906;
+}
+
+.dark [class~="border-amber-200"],
+.dark [class~="border-amber-300"],
+.dark [class~="ring-amber-200/80"] {
+  border-color: rgba(251, 191, 36, 0.35);
+  --tw-ring-color: rgba(251, 191, 36, 0.35);
+}
+
+.dark [class~="text-amber-600"],
+.dark [class~="text-amber-700"],
+.dark [class~="text-amber-900"] {
+  color: #fcd34d;
+}
+
+.dark [class~="bg-rose-50"] {
+  background-color: #3b111c;
+}
+
+.dark [class~="border-rose-200"],
+.dark [class~="ring-rose-200/80"] {
+  border-color: rgba(251, 113, 133, 0.35);
+  --tw-ring-color: rgba(251, 113, 133, 0.35);
+}
+
+.dark [class~="text-rose-600"],
+.dark [class~="text-rose-700"] {
+  color: #fda4af;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #0f172a;
+}
+
+/* Circular View Transition reveal animation from ThemeToggle button */
+::view-transition-group(root) {
+  animation-duration: 700ms;
+}
+
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: theme-transition-reveal 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  clip-path: circle(0 at var(--theme-origin-x) var(--theme-origin-y));
+}
+
+@keyframes theme-transition-reveal {
+  to {
+    clip-path: circle(150vmax at var(--theme-origin-x) var(--theme-origin-y));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes indeterminate {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-indeterminate {
+  animation: indeterminate 1.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
