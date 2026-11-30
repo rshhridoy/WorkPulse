@@ -1,6 +1,10 @@
+from decimal import Decimal
+from django.db import transaction
+from django.utils import timezone
 from rest_framework import serializers
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 from apps.accounts.models import Department, User
+from apps.leaves.models import LeaveBalance
 
 
 class DepartmentSerializer(serializers.ModelSerializer):
@@ -78,6 +82,48 @@ class UserAdminWriteSerializer(serializers.ModelSerializer):
             instance.set_password(password)
         instance.save()
         return instance
+
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, min_length=6)
+    role = serializers.ChoiceField(
+        choices=User.Role.choices,
+        required=False,
+        default=User.Role.EMPLOYEE,
+    )
+    base_salary = serializers.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        required=False,
+        default=Decimal("5000.00"),
+    )
+
+    class Meta:
+        model = User
+        fields = ["id", "full_name", "email", "password", "role", "base_salary"]
+        read_only_fields = ["id"]
+
+    def validate_email(self, value: str) -> str:
+        normalized = value.strip().lower()
+        if User.objects.filter(email__iexact=normalized).exists():
+            raise serializers.ValidationError("An account with this email already exists.")
+        return normalized
+
+    @transaction.atomic
+    def create(self, validated_data):
+        password = validated_data.pop("password")
+        role = validated_data.get("role", User.Role.EMPLOYEE)
+        user = User.objects.create_user(
+            password=password,
+            is_staff=(role == User.Role.ADMIN),
+            **validated_data,
+        )
+        LeaveBalance.objects.get_or_create(
+            employee=user,
+            year=timezone.localdate().year,
+            defaults={"annual_remaining": 18, "sick_remaining": 10, "casual_remaining": 7},
+        )
+        return user
 
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):

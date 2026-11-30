@@ -20,6 +20,15 @@ export const authApi = {
     const { data } = await apiClient.post<AuthTokens>("/auth/login/", { email, password });
     return data;
   },
+  register: async (payload: {
+    full_name: string;
+    email: string;
+    password: string;
+    role: UserRole;
+  }) => {
+    const { data } = await apiClient.post<AuthTokens>("/auth/register/", payload);
+    return data;
+  },
   me: async () => {
     const { data } = await apiClient.get<User>("/auth/me/");
     return data;

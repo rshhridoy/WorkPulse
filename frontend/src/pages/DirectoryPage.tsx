@@ -18,6 +18,7 @@ export const DirectoryPage: React.FC = () => {
 
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [role, setRole] = useState<UserRole>("EMPLOYEE");
   const [department, setDepartment] = useState("");
   const [manager, setManager] = useState("");
@@ -35,6 +36,7 @@ export const DirectoryPage: React.FC = () => {
       await createEmployee.mutateAsync({
         email,
         full_name: fullName,
+        ...(password ? { password } : {}),
         role,
         department: department || null,
         manager: manager || null,
@@ -43,6 +45,7 @@ export const DirectoryPage: React.FC = () => {
       setAddOpen(false);
       setFullName("");
       setEmail("");
+      setPassword("");
       pushLocalToast({
         title: "Employee Added",
         message: `${fullName} has been onboarded to WorkPulse.`,
@@ -218,6 +221,20 @@ export const DirectoryPage: React.FC = () => {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
+                  className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-700">
+                  Initial Password
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Min 6 characters"
                   className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>

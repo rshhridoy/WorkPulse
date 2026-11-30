@@ -12,6 +12,7 @@ from apps.accounts.permissions import IsAdmin
 from apps.accounts.serializers import (
     CustomTokenObtainPairSerializer,
     DepartmentSerializer,
+    RegisterSerializer,
     UserAdminWriteSerializer,
     UserSerializer,
 )
@@ -22,6 +23,26 @@ from apps.payroll.models import Payslip
 
 class LoginView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
+
+
+class RegisterView(APIView):
+    permission_classes = [permissions.AllowAny]
+    authentication_classes = []
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+
+        refresh = CustomTokenObtainPairSerializer.get_token(user)
+        return Response(
+            {
+                "refresh": str(refresh),
+                "access": str(refresh.access_token),
+                "user": UserSerializer(user).data,
+            },
+            status=status.HTTP_201_CREATED,
+        )
 
 
 class RefreshView(TokenRefreshView):

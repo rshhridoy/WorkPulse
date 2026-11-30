@@ -2,13 +2,19 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { useQueryClient } from "@tanstack/react-query";
 import { tokenStorage } from "../api/client";
 import { authApi } from "../api/endpoints";
-import type { User } from "../types";
+import type { User, UserRole } from "../types";
 
 interface AuthContextValue {
   user: User | null;
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
+  register: (payload: {
+    full_name: string;
+    email: string;
+    password: string;
+    role: UserRole;
+  }) => Promise<void>;
   logout: () => void;
 }
 
@@ -57,6 +63,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(data.user);
   }, []);
 
+  const register = useCallback(
+    async (payload: {
+      full_name: string;
+      email: string;
+      password: string;
+      role: UserRole;
+    }) => {
+      const data = await authApi.register(payload);
+      tokenStorage.setTokens(data.access, data.refresh);
+      setUser(data.user);
+    },
+    []
+  );
+
   return (
     <AuthContext.Provider
       value={{
@@ -64,6 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         isAuthenticated: Boolean(user),
         login,
+        register,
         logout,
       }}
     >

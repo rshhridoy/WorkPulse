@@ -49,3 +49,20 @@ class TestAuthAndRBAC:
         }
         assert employee_client.post("/api/directory/employees/", payload, format="json").status_code == 403
         assert admin_client.post("/api/directory/employees/", payload, format="json").status_code == 201
+
+    def test_register_new_user_returns_tokens_and_rejects_duplicate_email(self):
+        client = APIClient()
+        payload = {
+            "full_name": "Jordan Lee",
+            "email": "jordan@workpulse.io",
+            "password": "securepassword123",
+            "role": "EMPLOYEE",
+        }
+        resp = client.post("/api/auth/register/", payload, format="json")
+        assert resp.status_code == 201
+        assert "access" in resp.data
+        assert "refresh" in resp.data
+        assert resp.data["user"]["email"] == "jordan@workpulse.io"
+
+        dup = client.post("/api/auth/register/", payload, format="json")
+        assert dup.status_code == 400
