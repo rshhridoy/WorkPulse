@@ -88,6 +88,8 @@ export const payrollApi = {
       month: number;
       year: number;
       status: string;
+      completed?: boolean;
+      summary?: string | null;
       message: string;
     }>("/payroll/generate/", payload);
     return data;

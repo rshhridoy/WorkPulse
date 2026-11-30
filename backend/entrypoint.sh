@@ -8,5 +8,6 @@ python manage.py migrate --noinput
 echo "Seeding initial demo data (if empty)..."
 python manage.py seed_data
 
-echo "Starting WorkPulse ASGI server (Daphne)..."
-exec daphne -b 0.0.0.0 -p 8000 config.asgi:application
+PORT="${PORT:-8000}"
+echo "Starting WorkPulse ASGI server (Daphne) on port ${PORT}..."
+exec daphne -b 0.0.0.0 -p "${PORT}" config.asgi:application

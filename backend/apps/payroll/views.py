@@ -1,5 +1,6 @@
 import calendar
 from pathlib import Path
+from django.conf import settings
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, status
@@ -57,12 +58,23 @@ class PayrollGenerateView(APIView):
             allowance_rate=allowance_rate,
         )
 
+        is_eager = getattr(settings, "CELERY_TASK_ALWAYS_EAGER", False)
+        eager_summary = None
+        if is_eager and task.successful():
+            result = task.result or {}
+            eager_summary = (
+                f"Generated {result.get('generated_count', 0)} payslip(s) for "
+                f"{calendar.month_name[month]} {year} totalling ${result.get('total_payout', '0.00')}."
+            )
+
         return Response(
             {
                 "task_id": str(task.id),
                 "month": month,
                 "year": year,
                 "status": "QUEUED",
+                "completed": is_eager,
+                "summary": eager_summary,
                 "message": f"Payroll generation queued for {calendar.month_name[month]} {year}.",
             },
             status=status.HTTP_202_ACCEPTED,

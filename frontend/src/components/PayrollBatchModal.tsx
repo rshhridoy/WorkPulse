@@ -64,7 +64,15 @@ export const PayrollBatchModal: React.FC<PayrollBatchModalProps> = ({
     clearLastPayrollEvent();
     setStage("running");
     try {
-      await generateMutation.mutateAsync({ month, year });
+      const res = await generateMutation.mutateAsync({ month, year });
+      // Free-tier eager mode completes synchronously inside the request;
+      // ensure the progress bar transitions cleanly to the SVG checkmark even if WS reconnected
+      if (res.completed) {
+        window.setTimeout(() => {
+          setSummaryText((prev) => prev || res.summary || "All payslips generated successfully.");
+          setStage("completed");
+        }, 450);
+      }
     } catch (err: any) {
       setStage("configure");
       setErrorMsg(err?.response?.data?.detail || "Failed to queue payroll generation.");
