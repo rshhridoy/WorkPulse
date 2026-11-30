@@ -101,7 +101,7 @@ export const Layout: React.FC = () => {
             <div className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6">
               <Outlet />
             </div>
-            <Footer isAuthenticated />
+            <Footer />
           </div>
         </main>
       </div>

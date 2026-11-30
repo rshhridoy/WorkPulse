@@ -1,5 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import {
   Activity,
   Github,
@@ -9,25 +8,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-
-interface FooterProps {
-  isAuthenticated?: boolean;
-}
-
-const navLinks = [
-  { label: "Dashboard", to: "/" },
-  { label: "Attendance", to: "/attendance" },
-  { label: "Leaves", to: "/leaves" },
-  { label: "Payroll", to: "/payroll" },
-  { label: "Directory", to: "/directory" },
-];
-
-const quickLinks = [
-  { label: "Live Shift Check-In", to: "/attendance" },
-  { label: "Leave Approvals", to: "/leaves" },
-  { label: "PDF Payslips", to: "/payroll" },
-  { label: "Org Directory", to: "/directory" },
-];
 
 const socialLinks = [
   {
@@ -52,7 +32,7 @@ const socialLinks = [
   },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ isAuthenticated = true }) => {
+export const Footer: React.FC = () => {
   return (
     <footer className="relative mt-12 shrink-0 overflow-hidden border-t border-slate-200 bg-gradient-to-b from-white via-slate-50 to-brand-50/40 dark:from-[#152033] dark:via-[#0f172a] dark:to-[#131432]">
       {/* Subtle top border glow */}
@@ -76,10 +56,10 @@ export const Footer: React.FC<FooterProps> = ({ isAuthenticated = true }) => {
       </div>
 
       {/* Foreground footer content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-8 pt-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-8 pt-10">
+        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           {/* Brand Column */}
-          <div className="md:col-span-5">
+          <div className="max-w-md">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white shadow-sm dark:bg-brand-600">
                 <Activity className="h-4 w-4 text-brand-500 dark:text-white" />
@@ -94,64 +74,26 @@ export const Footer: React.FC<FooterProps> = ({ isAuthenticated = true }) => {
               </div>
             </div>
 
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
               Modern role-based people operations with real-time shift tracking,
               atomic leave workflows, WebSocket alerts, and automated PDF payslips.
             </p>
 
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 backdrop-blur-sm dark:bg-slate-100/70">
+            <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-medium text-slate-600 backdrop-blur-sm dark:bg-slate-100/70">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
               <span>RBAC Protected · Real-Time Sync</span>
             </div>
           </div>
 
-          {/* Navigation Links */}
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Navigation
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={isAuthenticated ? item.to : "/login"}
-                    className="text-sm text-slate-600 transition-colors hover:text-brand-600"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Quick Links */}
-          <div className="md:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
-              Quick Links
-            </h3>
-            <ul className="mt-4 space-y-2.5">
-              {quickLinks.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    to={isAuthenticated ? item.to : "/login"}
-                    className="text-sm text-slate-600 transition-colors hover:text-brand-600"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
           {/* Connect / Social Column */}
-          <div className="md:col-span-3">
+          <div className="md:text-right">
             <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
               Connect
             </h3>
-            <p className="mt-4 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-slate-600">
               Follow project updates, source code, and releases.
             </p>
-            <div className="mt-4 flex items-center gap-2.5">
+            <div className="mt-4 flex items-center gap-2.5 md:justify-end">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 const isExternal = social.href.startsWith("http");
@@ -174,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({ isAuthenticated = true }) => {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-slate-200/80 pt-6 text-xs text-slate-500 sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-1 sm:justify-start">
             <span>&copy; 2026 WorkPulse. Built by</span>
             <a

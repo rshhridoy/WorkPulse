@@ -261,7 +261,7 @@ export const LoginPage: React.FC = () => {
         </div>
       </motion.div>
       </div>
-      <Footer isAuthenticated={false} />
+      <Footer />
     </div>
   );
 };
