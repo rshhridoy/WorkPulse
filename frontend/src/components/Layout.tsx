@@ -96,11 +96,13 @@ export const Layout: React.FC = () => {
           </div>
         </header>
 
-        <main className="flex flex-1 flex-col overflow-y-auto">
-          <div className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6">
-            <Outlet />
+        <main className="flex-1 overflow-y-auto">
+          <div className="flex min-h-full flex-col">
+            <div className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6">
+              <Outlet />
+            </div>
+            <Footer isAuthenticated />
           </div>
-          <Footer isAuthenticated />
         </main>
       </div>
       <ToastContainer />

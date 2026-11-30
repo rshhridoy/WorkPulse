@@ -168,7 +168,7 @@ export const DirectoryPage: React.FC = () => {
                     {user?.role === "ADMIN" && (
                       <td className="px-4 py-3 text-right text-xs font-semibold text-slate-900 tabular-nums">
                         {emp.base_salary
-                          ? `$${Number(emp.base_salary).toLocaleString(undefined, {
+                          ? `BDT ${Number(emp.base_salary).toLocaleString(undefined, {
                               minimumFractionDigits: 2,
                             })}`
                           : "—"}
@@ -252,7 +252,7 @@ export const DirectoryPage: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700">Base Salary ($)</label>
+                  <label className="block text-xs font-semibold text-slate-700">Base Salary (BDT)</label>
                   <input
                     type="number"
                     step="0.01"

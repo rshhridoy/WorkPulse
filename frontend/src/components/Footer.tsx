@@ -54,7 +54,7 @@ const socialLinks = [
 
 export const Footer: React.FC<FooterProps> = ({ isAuthenticated = true }) => {
   return (
-    <footer className="relative mt-12 overflow-hidden border-t border-slate-200 bg-gradient-to-b from-white via-slate-50 to-brand-50/40 dark:from-[#152033] dark:via-[#0f172a] dark:to-[#131432]">
+    <footer className="relative mt-12 shrink-0 overflow-hidden border-t border-slate-200 bg-gradient-to-b from-white via-slate-50 to-brand-50/40 dark:from-[#152033] dark:via-[#0f172a] dark:to-[#131432]">
       {/* Subtle top border glow */}
       <div
         aria-hidden="true"

@@ -64,7 +64,7 @@ class PayrollGenerateView(APIView):
             result = task.result or {}
             eager_summary = (
                 f"Generated {result.get('generated_count', 0)} payslip(s) for "
-                f"{calendar.month_name[month]} {year} totalling ${result.get('total_payout', '0.00')}."
+                f"{calendar.month_name[month]} {year} totalling BDT {result.get('total_payout', '0.00')}."
             )
 
         return Response(
@@ -120,7 +120,7 @@ class PayslipMarkPaidView(APIView):
             title="Salary Disbursed",
             message=(
                 f"Your {calendar.month_name[payslip.month]} {payslip.year} salary "
-                f"(${payslip.net_salary:,.2f}) has been marked as Paid."
+                f"(BDT {payslip.net_salary:,.2f}) has been marked as Paid."
             ),
             event_type="payslip.paid",
             payload={"payslip_id": str(payslip.id), "status": payslip.status},

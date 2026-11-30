@@ -87,16 +87,16 @@ def generate_payslip_pdf(payslip) -> str:
     c.setFont("Helvetica-Bold", 9.5)
     c.drawString(0.95 * inch, y - 14, "Component")
     c.drawString(4.2 * inch, y - 14, "Type")
-    c.drawRightString(width - 0.95 * inch, y - 14, "Amount (USD)")
+    c.drawRightString(width - 0.95 * inch, y - 14, "Amount (BDT)")
     y -= 22
 
     rows = [
-        ("Base Monthly Salary", "Earning", f"${payslip.base_salary:,.2f}", "#0F172A"),
-        ("Allowances (Housing & Transport)", "Earning", f"${payslip.allowances:,.2f}", "#059669"),
+        ("Base Monthly Salary", "Earning", f"BDT {payslip.base_salary:,.2f}", "#0F172A"),
+        ("Allowances (Housing & Transport)", "Earning", f"BDT {payslip.allowances:,.2f}", "#059669"),
         (
             "Unpaid Leave / Absence Deduction",
             "Deduction",
-            f"-${payslip.unpaid_leave_deduction:,.2f}",
+            f"-BDT {payslip.unpaid_leave_deduction:,.2f}",
             "#DC2626",
         ),
     ]
@@ -123,7 +123,7 @@ def generate_payslip_pdf(payslip) -> str:
     c.setFont("Helvetica-Bold", 12)
     c.drawString(0.95 * inch, y + 18, "NET PAYABLE SALARY")
     c.setFont("Helvetica-Bold", 16)
-    c.drawRightString(width - 0.95 * inch, y + 16, f"${payslip.net_salary:,.2f}")
+    c.drawRightString(width - 0.95 * inch, y + 16, f"BDT {payslip.net_salary:,.2f}")
 
     # Footer
     generated_str = (

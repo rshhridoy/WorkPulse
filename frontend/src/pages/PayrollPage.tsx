@@ -124,16 +124,16 @@ export const PayrollPage: React.FC = () => {
                       {MONTHS[ps.month - 1]} {ps.year}
                     </td>
                     <td className="px-4 py-3 text-right text-xs text-slate-600 tabular-nums">
-                      ${Number(ps.base_salary).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      BDT {Number(ps.base_salary).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-4 py-3 text-right text-xs text-emerald-700 tabular-nums">
-                      +${Number(ps.allowances).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      +BDT {Number(ps.allowances).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-4 py-3 text-right text-xs text-rose-600 tabular-nums">
-                      -${Number(ps.unpaid_leave_deduction).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      -BDT {Number(ps.unpaid_leave_deduction).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-4 py-3 text-right text-sm font-bold text-slate-900 tabular-nums">
-                      ${Number(ps.net_salary).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                      BDT {Number(ps.net_salary).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                     </td>
                     <td className="px-4 py-3">
                       <span

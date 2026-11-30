@@ -4,7 +4,7 @@ import {
   Users,
   Clock,
   CalendarClock,
-  DollarSign,
+  Banknote,
   ArrowUpRight,
   CheckCircle2,
 } from "lucide-react";
@@ -117,11 +117,11 @@ export const DashboardPage: React.FC = () => {
                 {user?.role === "ADMIN" ? "Monthly Payroll" : "YTD Net Payslips"}
               </span>
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
-                <DollarSign className="h-4 w-4" />
+                <Banknote className="h-4 w-4" />
               </div>
             </div>
             <p className="mt-3 text-2xl font-bold text-slate-900">
-              <AnimatedCounter value={kpis.monthly_payroll_total} prefix="$" />
+              <AnimatedCounter value={kpis.monthly_payroll_total} prefix="BDT " />
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Net disbursed / generated

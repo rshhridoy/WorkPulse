@@ -105,7 +105,7 @@ def generate_monthly_payroll_task(
             push_notification(
                 recipient=employee,
                 title="Payslip Ready",
-                message=f"Your {month_name} {year} payslip (${net_salary:,.2f} net) is ready to download.",
+                message=f"Your {month_name} {year} payslip (BDT {net_salary:,.2f} net) is ready to download.",
                 event_type="payslip.ready",
                 payload={
                     "payslip_id": str(payslip.id),
@@ -124,7 +124,7 @@ def generate_monthly_payroll_task(
                 title="Payroll Batch Completed",
                 message=(
                     f"Generated {generated_count} payslip(s) for {month_name} {year} "
-                    f"totalling ${total_payout:,.2f}."
+                    f"totalling BDT {total_payout:,.2f}."
                 ),
                 event_type="payroll.completed",
                 payload={
