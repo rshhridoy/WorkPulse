@@ -27,7 +27,7 @@ const socialLinks = [
   },
   {
     label: "Email",
-    href: "rshhridoy@gmail.com",
+    href: "mailto:rshhridoy@gmail.com",
     icon: Mail,
   },
 ];
