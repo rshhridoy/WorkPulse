@@ -5,6 +5,7 @@ import { Activity, ArrowRight, UserPlus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { WORKPULSE_EASE } from "../components/MotionPrimitives";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { Footer } from "../components/Footer";
 import type { UserRole } from "../types";
 
 type AuthMode = "login" | "register";
@@ -75,17 +76,18 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="relative flex min-h-screen flex-col bg-slate-50">
       <div className="fixed right-5 top-5 z-20">
         <ThemeToggle className="h-10 w-10 rounded-full" />
       </div>
 
-      <motion.div
-        initial={reduced ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.24, ease: WORKPULSE_EASE }}
-        className="w-full max-w-md"
-      >
+      <div className="flex flex-1 items-center justify-center px-4 py-12">
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: WORKPULSE_EASE }}
+          className="w-full max-w-md"
+        >
         <div className="mb-8 text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-slate-900 dark:bg-brand-600 text-white shadow-md">
             <Activity className="h-6 w-6 text-brand-500 dark:text-white" />
@@ -258,6 +260,8 @@ export const LoginPage: React.FC = () => {
           </p>
         </div>
       </motion.div>
+      </div>
+      <Footer isAuthenticated={false} />
     </div>
   );
 };

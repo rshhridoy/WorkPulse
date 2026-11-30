@@ -4,6 +4,7 @@ import { Bell, CheckCheck } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { ThemeToggle } from "./ThemeToggle";
 import { ToastContainer } from "./ToastContainer";
+import { Footer } from "./Footer";
 import {
   useMarkAllNotificationsReadMutation,
   useMarkNotificationReadMutation,
@@ -95,10 +96,11 @@ export const Layout: React.FC = () => {
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto px-6 py-6">
-          <div className="mx-auto max-w-7xl">
+        <main className="flex flex-1 flex-col overflow-y-auto">
+          <div className="mx-auto w-full max-w-7xl flex-1 px-6 pt-6">
             <Outlet />
           </div>
+          <Footer isAuthenticated />
         </main>
       </div>
       <ToastContainer />
